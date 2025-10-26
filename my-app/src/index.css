@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+
+:root {
+  font-family: Poppins, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+  /* Disable automatic font synthesis for bold/italic variants */
+  font-synthesis: none;
+  /* Optimize legibility of text rendering */
+  text-rendering: optimizeLegibility;
+  /* Enable antialiasing for WebKit browsers */
+  -webkit-font-smoothing: antialiased;
+  /* Enable antialiasing for Firefox on macOS */
+  -moz-osx-font-smoothing: grayscale;
+}
