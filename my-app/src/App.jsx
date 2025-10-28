@@ -1,37 +1,35 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
 import './App.css'
-import React from 'react';
-import { AuthProvider } from './contexts/AuthContext.jsx';
-import { useAuth } from './hooks/useAuth.jsx';
-import AuthScreen from './components/AuthScreen.jsx';
-import TodoApp from './components/TodoApp.jsx';
-import LoadingSpinner from './components/LoadingSpinner.jsx';
 
-/**
- * Main App Component - Root of the application with authentication
- */
-const AppContent = () => {
-  const { isLoading, isAuthenticated } = useAuth();
+function App() {
+  const [count, setCount] = useState(0)
 
-  // Show loading state while checking authentication
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
-  // If user is authenticated, show the TodoApp, otherwise show AuthScreen
-  return isAuthenticated ? <TodoApp /> : <AuthScreen />;
-};
-
-/**
- * App wrapper with authentication provider
- */
-const App = () => {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
-  );
-};
+    <>
+      <div>
+        <a href="https://vite.dev" target="_blank">
+          <img src={viteLogo} className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://react.dev" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+      </div>
+      <h1>Vite + React</h1>
+      <div className="card">
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
+        </button>
+        <p>
+          Edit <code>src/App.jsx</code> and save to test HMR
+        </p>
+      </div>
+      <p className="read-the-docs">
+        Click on the Vite and React logos to learn more
+      </p>
+    </>
+  )
+}
 
-
-
-export default App;
+export default App
