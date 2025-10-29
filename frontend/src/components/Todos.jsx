@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 import { useTheme } from '../contexts/ThemeContext';
 import LoadingSpinner, { LoadingOverlay } from './LoadingSpinner';
 import ThemeSelector from './ThemeSelector';
+import { buildApiUrl, apiRequest, API_ENDPOINTS } from '../config/api';
 
 const Todos = () => {
     const { theme } = useTheme();
@@ -21,13 +22,7 @@ const Todos = () => {
         try {
             setLoading(true);
             setError(null);
-            const response = await fetch('http://localhost:3000/todos');
-            
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            
-            const data = await response.json();
+            const data = await apiRequest(API_ENDPOINTS.todos);
             setTodos(data);
         } catch (error) {
             console.error('Error fetching todos:', error);
@@ -63,19 +58,11 @@ const Todos = () => {
             setAddingTodo(true);
             const newTodoField = { task: newTodo.trim(), completed: false };
 
-            const response = await fetch('http://localhost:3000/todos', {
+            const data = await apiRequest(API_ENDPOINTS.todos, {
                 method: 'POST',
-                body: JSON.stringify(newTodoField),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+                body: JSON.stringify(newTodoField)
             });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
             setTodos(prev => [data, ...prev]);
             setNewTodo('');
             
@@ -115,18 +102,10 @@ const Todos = () => {
         if (!result.isConfirmed) return;
 
         try {
-            const response = await fetch(`http://localhost:3000/todos/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+            const data = await apiRequest(`${API_ENDPOINTS.todos}/${id}`, {
+                method: 'DELETE'
             });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
             setTodos(data.data);
             
             Swal.fire({
@@ -182,19 +161,11 @@ const Todos = () => {
         }
 
         try {
-            const response = await fetch(`http://localhost:3000/todos/${id}`, {
+            const data = await apiRequest(`${API_ENDPOINTS.todos}/${id}`, {
                 method: 'PUT',
-                body: JSON.stringify({ task: editingText.trim() }),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+                body: JSON.stringify({ task: editingText.trim() })
             });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
             setTodos(prevTodos => 
                 prevTodos.map(todo => 
                     todo._id === id ? data : todo
@@ -225,18 +196,10 @@ const Todos = () => {
     // Toggle todo completion
     async function toggleTodo(id) {
         try {
-            const response = await fetch(`http://localhost:3000/todos/${id}/toggle`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+            const data = await apiRequest(`${API_ENDPOINTS.todos}/${id}/toggle`, {
+                method: 'PATCH'
             });
 
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
             setTodos(prevTodos => 
                 prevTodos.map(todo => 
                     todo._id === id ? data : todo
